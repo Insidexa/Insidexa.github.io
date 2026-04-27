@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrii Yakovenko — DevSecOps Engineer</title>
+  <meta name="description" content="Andrii Yakovenko — DevSecOps Engineer with 6+ years experience in AWS, Kubernetes, CI/CD, IaC and security automation. Open for consulting & part-time opportunities." />
+  <meta property="og:title" content="Andrii Yakovenko — DevSecOps Engineer" />
+  <meta property="og:description" content="DevSecOps Engineer with 6+ years in AWS, Kubernetes, Terraform, GitHub Actions, and security automation." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <style>
+    /* Art direction: DevSecOps engineer, Ukraine — precise, technical, confident
+       Palette: dark-first, slate surfaces + cyan-green accent (terminal/ops aesthetic)
+       Typography: Space Grotesk (body/display) + JetBrains Mono (code/labels)
+       Density: spacious sections, dense in tech stack */
+
+    :root, [data-theme="dark"] {
+      --color-bg:             #0d1117;
+      --color-surface:        #161b22;
+      --color-surface-2:      #1c2330;
+      --color-surface-offset: #21262d;
+      --color-surface-dynamic: #2d333b;
+      --color-divider:        #30363d;
+      --color-border:         #3d444d;
+
+      --color-text:           #e6edf3;
+      --color-text-muted:     #8b949e;
+      --color-text-faint:     #484f58;
+      --color-text-inverse:   #0d1117;
+
+      --color-primary:        #39d353;
+      --color-primary-hover:  #2ea043;
+      --color-primary-active: #238636;
+      --color-primary-highlight: #1a3629;
+
+      --color-cyan:           #58a6ff;
+      --color-cyan-dim:       #1f4068;
+
+      --color-warning:        #f0883e;
+      --color-error:          #f85149;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-full: 9999px;
+
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+      --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
+      --shadow-md: 0 4px 12px oklch(0 0 0 / 0.4);
+      --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.5);
+
+      --content-narrow: 640px;
+      --content-default: 960px;
+      --content-wide: 1200px;
+
+      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+      --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+
+      --space-1:  0.25rem;
+      --space-2:  0.5rem;
+      --space-3:  0.75rem;
+      --space-4:  1rem;
+      --space-5:  1.25rem;
+      --space-6:  1.5rem;
+      --space-8:  2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+      --font-body: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    [data-theme="light"] {
+      --color-bg:             #ffffff;
+      --color-surface:        #f6f8fa;
+      --color-surface-2:      #eaeef2;
+      --color-surface-offset: #d0d7de;
+      --color-surface-dynamic: #bbc1c8;
+      --color-divider:        #d0d7de;
+      --color-border:         #c6cdd4;
+      --color-text:           #1f2328;
+      --color-text-muted:     #636c76;
+      --color-text-faint:     #9ba1a8;
+      --color-text-inverse:   #ffffff;
+      --color-primary:        #1a7f37;
+      --color-primary-hover:  #116329;
+      --color-primary-active: #044f1e;
+      --color-primary-highlight: #dafbe1;
+      --color-cyan:           #0969da;
+      --color-cyan-dim:       #ddf4ff;
+      --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.08);
+      --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.1);
+      --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: var(--space-20); }
+    body { min-height: 100dvh; line-height: 1.6; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background-color: var(--color-bg); }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3, h4, h5, h6 { text-wrap: balance; line-height: 1.15; font-family: var(--font-display); }
+    p, li { text-wrap: pretty; }
+    button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: oklch(from var(--color-primary) l c h / 0.2); }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6); }
+    .container--wide { max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6); }
+
+    /* ─── GRID BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(oklch(from var(--color-primary) l c h / 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(from var(--color-primary) l c h / 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: oklch(from var(--color-bg) l c h / 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-divider);
+      padding: var(--space-3) 0;
+    }
+    .nav-inner {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4);
+    }
+    .nav-links { justify-content: center; }
+    .nav-actions { justify-content: flex-end; }
+    .nav-logo {
+      display: flex; align-items: center; gap: var(--space-3);
+      font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500;
+      min-width: 220px; color: var(--color-text);
+    }
+    .nav-logo-icon {
+      width: 32px; height: 32px; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: var(--space-6); }
+    .nav-links a {
+      font-size: var(--text-sm); color: var(--color-text-muted);
+      transition: color var(--transition-interactive);
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      color: var(--color-text-muted); transition: color var(--transition-interactive), background var(--transition-interactive);
+    }
+    .theme-toggle:hover { color: var(--color-text); background: var(--color-surface-offset); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; z-index: 1;
+      padding: clamp(var(--space-20), 15vw, var(--space-24)) 0 clamp(var(--space-12), 8vw, var(--space-20));
+      margin-top: 57px;
+      border-bottom: 1px solid var(--color-divider);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 50%; height: 100%;
+      background: radial-gradient(ellipse at 80% 20%, oklch(from var(--color-primary) l c h / 0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: center;
+    }
+    .hero-label {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--color-primary); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+    .hero-name {
+      font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.02em;
+      color: var(--color-text); margin-bottom: var(--space-4); line-height: 1.1;
+    }
+    .hero-name span { color: var(--color-primary); }
+    .hero-title {
+      font-size: var(--text-lg); color: var(--color-text-muted);
+      max-width: 52ch; margin-bottom: var(--space-8); line-height: 1.5;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-3) var(--space-5); border-radius: var(--radius-md);
+      font-size: var(--text-sm); font-weight: 500; font-family: var(--font-body);
+      transition: all var(--transition-interactive);
+    }
+    .btn-primary {
+      background: var(--color-primary); color: var(--color-text-inverse);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary {
+      background: var(--color-surface); color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+    .btn-secondary:hover { background: var(--color-surface-2); border-color: var(--color-primary); color: var(--color-primary); }
+    .btn svg { width: 16px; height: 16px; }
+
+    .hero-terminal {
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius-lg);
+      padding: 0; overflow: hidden;
+      width: 280px; flex-shrink: 0;
+      box-shadow: var(--shadow-lg);
+    }
+    .terminal-bar {
+      display: flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-surface-offset);
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .terminal-dot {
+      width: 10px; height: 10px; border-radius: var(--radius-full);
+    }
+    .terminal-dot:nth-child(1) { background: #ff5f57; }
+    .terminal-dot:nth-child(2) { background: #ffbd2e; }
+    .terminal-dot:nth-child(3) { background: #28c840; }
+    .terminal-title { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); margin-left: auto; margin-right: auto; }
+    .terminal-body { padding: var(--space-4); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.7; }
+    .t-prompt { color: var(--color-primary); }
+    .t-cmd { color: var(--color-text-muted); }
+    .t-out { color: var(--color-cyan); }
+    .t-muted { color: var(--color-text-faint); }
+    .t-cursor { display: inline-block; width: 8px; height: 1em; background: var(--color-primary); animation: blink 1.1s step-end infinite; vertical-align: text-bottom; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      position: relative; z-index: 1;
+      padding: clamp(var(--space-12), 8vw, var(--space-20)) 0;
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .section-label {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--color-primary); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .section-title {
+      font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: var(--space-6);
+    }
+
+    /* ─── EXPERTISE ─── */
+    .expertise-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-4);
+    }
+    .expertise-card {
+      background: var(--color-surface); border: 1px solid var(--color-divider);
+      border-radius: var(--radius-lg); padding: var(--space-6);
+      transition: border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+    }
+    .expertise-card:hover { border-color: var(--color-primary); box-shadow: 0 0 0 1px oklch(from var(--color-primary) l c h / 0.15), var(--shadow-md); }
+    .expertise-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-md);
+      background: var(--color-primary-highlight);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: var(--space-4); color: var(--color-primary);
+    }
+    .expertise-icon svg { width: 20px; height: 20px; }
+    .expertise-card h3 { font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-2); }
+    .expertise-card p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+
+    /* ─── EXPERIENCE ─── */
+    .experience-timeline { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 0 var(--space-6);
+    }
+    .exp-line {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .exp-dot {
+      width: 12px; height: 12px; border-radius: var(--radius-full);
+      background: var(--color-primary);
+      border: 2px solid var(--color-bg);
+      outline: 1px solid var(--color-primary);
+      flex-shrink: 0; margin-top: 5px;
+    }
+    .exp-line-bar {
+      width: 2px; flex: 1; background: var(--color-divider); margin-top: var(--space-2); min-height: var(--space-8);
+    }
+    .exp-item:last-child .exp-line-bar { display: none; }
+    .exp-content { padding-bottom: var(--space-10); }
+    .exp-header { margin-bottom: var(--space-3); }
+    .exp-company { font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-1); }
+    .exp-role {
+      display: inline-block;
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--color-primary); background: var(--color-primary-highlight);
+      padding: 2px var(--space-2); border-radius: var(--radius-sm);
+      letter-spacing: 0.04em; margin-bottom: var(--space-2);
+    }
+    .exp-date { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .exp-body { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; }
+    .exp-body ul { padding-left: var(--space-4); margin-top: var(--space-2); }
+    .exp-body li { margin-bottom: var(--space-2); }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      color: var(--color-cyan); background: var(--color-cyan-dim);
+      padding: 2px var(--space-2); border-radius: var(--radius-sm);
+    }
+
+    /* ─── STACK ─── */
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-4);
+    }
+    .stack-category h3 {
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      color: var(--color-primary); letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .stack-items { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .stack-item {
+      font-size: var(--text-xs); color: var(--color-text-muted);
+      background: var(--color-surface-offset); border: 1px solid var(--color-divider);
+      border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3);
+      transition: color var(--transition-interactive), border-color var(--transition-interactive);
+    }
+    .stack-item:hover { color: var(--color-text); border-color: var(--color-border); }
+
+    /* ─── OPEN SOURCE ─── */
+    .oss-card {
+      background: var(--color-surface); border: 1px solid var(--color-divider);
+      border-radius: var(--radius-lg); padding: var(--space-6);
+      display: flex; flex-direction: column; gap: var(--space-4);
+      transition: border-color var(--transition-interactive);
+    }
+    .oss-card:hover { border-color: var(--color-primary); }
+    .oss-meta { display: flex; align-items: center; gap: var(--space-3); }
+    .oss-icon { color: var(--color-primary); flex-shrink: 0; }
+    .oss-icon svg { width: 20px; height: 20px; }
+    .oss-card h3 { font-size: var(--text-base); font-weight: 600; }
+    .oss-card h3 a { transition: color var(--transition-interactive); }
+    .oss-card h3 a:hover { color: var(--color-primary); }
+    .oss-card p { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .oss-pr-link { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-cyan); }
+    .oss-pr-link:hover { text-decoration: underline; }
+
+    /* ─── CONTACT ─── */
+    .contact-section { background: var(--color-surface); border-bottom: none; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12);
+      align-items: start;
+    }
+    .contact-card {
+      display: flex; align-items: center; gap: var(--space-4);
+      padding: var(--space-5); background: var(--color-surface-2);
+      border: 1px solid var(--color-divider); border-radius: var(--radius-lg);
+      margin-bottom: var(--space-3);
+      transition: all var(--transition-interactive);
+    }
+    .contact-card:hover { border-color: var(--color-primary); transform: translateX(4px); }
+    .contact-card-icon { color: var(--color-primary); flex-shrink: 0; }
+    .contact-card-icon svg { width: 20px; height: 20px; }
+    .contact-card-text strong { display: block; font-size: var(--text-sm); font-weight: 600; margin-bottom: 2px; }
+    .contact-card-text span { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .availability-badge {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+      background: var(--color-primary-highlight); color: var(--color-primary);
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      margin-bottom: var(--space-6);
+    }
+    .availability-dot {
+      width: 8px; height: 8px; border-radius: var(--radius-full);
+      background: var(--color-primary);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      padding: var(--space-8) 0;
+      border-top: 1px solid var(--color-divider);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);
+    }
+    .footer-text { font-size: var(--text-xs); color: var(--color-text-faint); font-family: var(--font-mono); }
+    .footer-links { display: flex; gap: var(--space-4); }
+    .footer-links a { font-size: var(--text-xs); color: var(--color-text-faint); transition: color var(--transition-interactive); }
+    .footer-links a:hover { color: var(--color-primary); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .fade-in { opacity: 1; }
+    @supports (animation-timeline: scroll()) {
+      .fade-in {
+        opacity: 0;
+        animation: reveal-fade linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+    @keyframes reveal-fade { to { opacity: 1; } }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-terminal { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+      .nav-links { display: none; }
+    }
+
+    /* ─── HAMBURGER MOBILE NAV ─── */
+    .hamburger { display: none; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-md); color: var(--color-text-muted); }
+      .hamburger:hover { background: var(--color-surface-offset); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none" aria-label="AY Logo">
+          <rect width="32" height="32" rx="7" fill="currentColor" opacity="0.1"/>
+          <path d="M8 22 L13 10 L16 17 L19 10 L24 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="16" cy="17" r="2" fill="currentColor"/>
+        </svg>
+        <span>andrii.yakovenko</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-label">// Available for consulting & part-time</div>
+        <h1 class="hero-name">Andrii<br><span>Yakovenko</span></h1>
+        <p class="hero-title">DevSecOps Engineer with 6+ years building secure, scalable infrastructure on AWS. Specialize in CI/CD automation, IaC, Kubernetes, and security tooling across large engineering orgs.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Get in touch
+          </a>
+          <a href="https://github.com/Insidexa" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/andrii-yakovenko-7b5607a4/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <span class="terminal-title">~$ whoami</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">❯ </span><span class="t-cmd">cat profile.yaml</span></div>
+          <div class="t-muted">─────────────────</div>
+          <div><span class="t-out">name:</span> Andrii Yakovenko</div>
+          <div><span class="t-out">role:</span> DevSecOps</div>
+          <div><span class="t-out">exp:</span> 6+ years</div>
+          <div><span class="t-out">location:</span> Ukraine 🇺🇦</div>
+          <div class="t-muted">─────────────────</div>
+          <div><span class="t-out">clouds:</span></div>
+          <div>&nbsp; - AWS (primary)</div>
+          <div>&nbsp; - Azure</div>
+          <div><span class="t-out">iac:</span></div>
+          <div>&nbsp; - Terraform</div>
+          <div>&nbsp; - Pulumi</div>
+          <div><span class="t-out">status:</span><span style="color:var(--color-primary)"> open</span></div>
+          <div class="t-muted">─────────────────</div>
+          <div><span class="t-prompt">❯ </span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-label">// core capabilities</div>
+    <h2 class="section-title">What I Do</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="shield-check"></i></div>
+        <h3>DevSecOps & Security Automation</h3>
+        <p>Rolling out GitHub Advanced Security at scale, integrating SonarQube, automating allowlists, and building security guardrails into CI/CD pipelines across 1000+ repositories.</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="cloud"></i></div>
+        <h3>AWS Cloud Architecture</h3>
+        <p>Full-stack AWS infrastructure design: EKS, RDS, CloudFront, Lambda, VPC, IAM, GuardDuty, and more. Multi-account setups with Organizations and SSO.</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="workflow"></i></div>
+        <h3>CI/CD Engineering</h3>
+        <p>Building scalable pipelines with GitHub Actions, Jenkins, and AWS CodePipeline. Reusable workflow libraries, branch protection enforcement, and parallel deployment strategies.</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="layers"></i></div>
+        <h3>Infrastructure as Code</h3>
+        <p>Terraform, Terragrunt, Pulumi, and AWS CDK. Modular IaC design, Kubernetes operators, and automated provisioning with Ansible for reproducible environments.</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="container"></i></div>
+        <h3>Kubernetes & Containers</h3>
+        <p>EKS cluster design, Helm chart authoring, Karpenter for autoscaling, custom operators (Kube2IAM), External Secrets, and migrating workloads from VMs to Kubernetes.</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i data-lucide="key-round"></i></div>
+        <h3>Secrets & Access Management</h3>
+        <p>HashiCorp Vault SSH Engine replacing Bastion hosts, fine-grained IAM controls, IMDSv2, and centralized secrets rotation across multi-cloud environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">// career timeline</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="experience-timeline">
+
+      <div class="exp-item fade-in">
+        <div class="exp-line"><div class="exp-dot"></div><div class="exp-line-bar"></div></div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">Skai</div>
+            <div class="exp-role">DevSecOps Engineer</div>
+            <div class="exp-date">Dec 2023 – Present · 2 yrs 5 mo</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Integrated SonarQube and GitHub Advanced Security (secret, code & dependency scanning) across <strong>1000+ repositories</strong> using reusable GitHub Actions workflows</li>
+              <li>Designed centralized allowlist automation across Jira, AWS, Datadog, GitHub, and Snowflake with YAML-based config and parallel GitHub Actions deployments</li>
+              <li>Replaced Bastion host with <strong>Vault SSH Engine</strong> — added fine-grained access controls, built SSH wrapper for Data team automation, migrated crontabs to Kubernetes with Pulumi</li>
+              <li>Refactored JFrog access logs collector from S3 to API-based collection; added log rotation support</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Pulumi</span>
+            <span class="tag">Vault</span><span class="tag">AWS</span><span class="tag">Terraform</span>
+            <span class="tag">JFrog</span><span class="tag">GHAS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-line"><div class="exp-dot"></div><div class="exp-line-bar"></div></div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">VISARTECH</div>
+            <div class="exp-role">DevOps Engineer</div>
+            <div class="exp-date">Aug 2022 – Sep 2023 · 1 yr 2 mo</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Designed AWS cloud infrastructure; built CI/CD pipelines for Unity Engine (Windows, Android, MacOS, Server builds) in Jenkins</li>
+              <li>Forked and modified <strong>Kube2IAM operator</strong> to add AWS IMDSv2 support — <a href="https://github.com/jtblin/kube2iam/pull/344" target="_blank" rel="noopener noreferrer" class="oss-pr-link">PR #344</a></li>
+              <li>Decreased Unity Server provisioning time in Kubernetes on-demand via @kubernetes/client-node and AWS SDK</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="tag">Terraform</span><span class="tag">EKS</span><span class="tag">Jenkins</span>
+            <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Karpenter</span>
+            <span class="tag">Golang</span><span class="tag">Groovy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-line"><div class="exp-dot"></div><div class="exp-line-bar"></div></div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">Brocoders</div>
+            <div class="exp-role">DevOps Engineer</div>
+            <div class="exp-date">Oct 2019 – Jul 2022 · 2 yrs 10 mo</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Managed AWS infrastructure for dev/staging/production across multiple products; mentored junior engineers</li>
+              <li>Built CI/CD integrations with Jenkins, CircleCI, GitLab, GitHub Actions, and AWS Code* Services</li>
+              <li>Led cloud migration projects across AWS, DigitalOcean, GCP, and Vultr</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="tag">AWS CDK</span><span class="tag">CloudFormation</span><span class="tag">ECS</span>
+            <span class="tag">Lambda</span><span class="tag">Terraform</span><span class="tag">Docker</span>
+            <span class="tag">Python</span><span class="tag">Bash</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-line"><div class="exp-dot"></div><div class="exp-line-bar"></div></div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">GetResto</div>
+            <div class="exp-role">Software Engineer</div>
+            <div class="exp-date">Aug 2016 – Nov 2018 · 2 yrs 4 mo · Estonia</div>
+          </div>
+          <div class="exp-body">
+            Full-stack development for restaurant reservation and food delivery platform. PHP/NodeJS backend, AngularJS/VueJS frontend, DigitalOcean infra management.
+          </div>
+          <div class="exp-tags">
+            <span class="tag">PHP</span><span class="tag">NodeJS</span><span class="tag">AngularJS</span>
+            <span class="tag">VueJS</span><span class="tag">DigitalOcean</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="section-label">// technology radar</div>
+    <h2 class="section-title">Tech Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-category fade-in">
+        <h3>IaC</h3>
+        <div class="stack-items">
+          <span class="stack-item">Terraform</span>
+          <span class="stack-item">Terragrunt</span>
+          <span class="stack-item">Pulumi</span>
+          <span class="stack-item">AWS CDK</span>
+          <span class="stack-item">CloudFormation</span>
+          <span class="stack-item">Ansible</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Cloud</h3>
+        <div class="stack-items">
+          <span class="stack-item">AWS</span>
+          <span class="stack-item">Azure</span>
+          <span class="stack-item">GCP</span>
+          <span class="stack-item">DigitalOcean</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Kubernetes</h3>
+        <div class="stack-items">
+          <span class="stack-item">EKS</span>
+          <span class="stack-item">Helm</span>
+          <span class="stack-item">Karpenter</span>
+          <span class="stack-item">Kube2IAM</span>
+          <span class="stack-item">External Secrets</span>
+          <span class="stack-item">ExternalDNS</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>CI/CD</h3>
+        <div class="stack-items">
+          <span class="stack-item">GitHub Actions</span>
+          <span class="stack-item">Jenkins</span>
+          <span class="stack-item">CircleCI</span>
+          <span class="stack-item">GitLab CI</span>
+          <span class="stack-item">AWS CodePipeline</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Security</h3>
+        <div class="stack-items">
+          <span class="stack-item">HashiCorp Vault</span>
+          <span class="stack-item">GHAS</span>
+          <span class="stack-item">SonarQube</span>
+          <span class="stack-item">GuardDuty</span>
+          <span class="stack-item">Secrets Manager</span>
+          <span class="stack-item">IMDSv2</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Observability</h3>
+        <div class="stack-items">
+          <span class="stack-item">Prometheus</span>
+          <span class="stack-item">Grafana</span>
+          <span class="stack-item">Datadog</span>
+          <span class="stack-item">CloudWatch</span>
+          <span class="stack-item">Fluentd</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Languages</h3>
+        <div class="stack-items">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">Bash</span>
+          <span class="stack-item">Golang</span>
+          <span class="stack-item">JavaScript</span>
+          <span class="stack-item">Groovy</span>
+          <span class="stack-item">TypeScript</span>
+        </div>
+      </div>
+      <div class="stack-category fade-in">
+        <h3>Tooling</h3>
+        <div class="stack-items">
+          <span class="stack-item">Docker</span>
+          <span class="stack-item">JFrog</span>
+          <span class="stack-item">Snowflake</span>
+          <span class="stack-item">Jira</span>
+          <span class="stack-item">Traefik</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section id="oss">
+  <div class="container">
+    <div class="section-label">// open source contributions</div>
+    <h2 class="section-title">Open Source</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);" class="oss-grid">
+
+      <div class="oss-card fade-in">
+        <div class="oss-meta">
+          <div class="oss-icon"><i data-lucide="package"></i></div>
+          <div>
+            <h3><a href="https://github.com/Insidexa/nestjs-rpc" target="_blank" rel="noopener noreferrer">Insidexa/nestjs-rpc</a></h3>
+            <a href="https://github.com/Insidexa/nestjs-rpc" target="_blank" rel="noopener noreferrer" class="oss-pr-link">github.com/Insidexa/nestjs-rpc</a>
+          </div>
+        </div>
+        <p>Original <strong>NestJS JSON-RPC</strong> package — brings JSON-RPC 2.0 transport support to the NestJS framework. Used by the community with <strong>64 stars</strong> and 12 forks since 2019.</p>
+        <div class="exp-tags">
+          <span class="tag">TypeScript</span><span class="tag">NestJS</span><span class="tag">JSON-RPC</span><span class="tag">NodeJS</span>
+          <span class="tag" style="background:oklch(from var(--color-primary) l c h / 0.15);color:var(--color-primary);">★ 64</span>
+        </div>
+      </div>
+
+      <div class="oss-card fade-in">
+        <div class="oss-meta">
+          <div class="oss-icon"><i data-lucide="git-pull-request"></i></div>
+          <div>
+            <h3><a href="https://github.com/jtblin/kube2iam/pull/344" target="_blank" rel="noopener noreferrer">jtblin/kube2iam — PR #344</a></h3>
+            <a href="https://github.com/jtblin/kube2iam/pull/344" target="_blank" rel="noopener noreferrer" class="oss-pr-link">github.com/jtblin/kube2iam/pull/344</a>
+          </div>
+        </div>
+        <p>Added <strong>AWS IMDSv2 support</strong> to the Kube2IAM Kubernetes operator. Migrated from aws-go-sdk-v1 to aws-go-sdk-v2, enabling secure token-based metadata requests — improving security posture for all clusters using this operator.</p>
+        <div class="exp-tags">
+          <span class="tag">Golang</span><span class="tag">Kubernetes</span><span class="tag">AWS IMDSv2</span>
+        </div>
+      </div>
+
+    </div>
+
+    <style>
+      @media (max-width: 640px) { .oss-grid { grid-template-columns: 1fr !important; } }
+    </style>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">// let's connect</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="availability-badge">
+          <div class="availability-dot"></div>
+          Open to consulting & part-time work
+        </div>
+        <p style="color: var(--color-text-muted); font-size: var(--text-sm); max-width: 44ch; line-height: 1.7;">
+          Whether you need help securing your pipeline, scaling your Kubernetes cluster, or automating your AWS infrastructure — I'm happy to have a conversation.
+        </p>
+      </div>
+      <div>
+        <a href="mailto:i.am.yashka@gmail.com" class="contact-card">
+          <div class="contact-card-icon"><i data-lucide="mail"></i></div>
+          <div class="contact-card-text">
+            <strong>Email</strong>
+            <span>i.am.yashka@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://github.com/Insidexa" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-card-icon"><i data-lucide="github"></i></div>
+          <div class="contact-card-text">
+            <strong>GitHub</strong>
+            <span>github.com/Insidexa</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/andrii-yakovenko-7b5607a4/" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-card-icon"><i data-lucide="linkedin"></i></div>
+          <div class="contact-card-text">
+            <strong>LinkedIn</strong>
+            <span>andrii-yakovenko-7b5607a4</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-text">© 2026 Andrii Yakovenko · Built with care, deployed with Pulumi</span>
+      <div class="footer-links">
+        <a href="https://github.com/Insidexa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/andrii-yakovenko-7b5607a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:i.am.yashka@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Lucide icons
+  document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+
+  // Theme toggle
+  (function(){
+    const t = document.querySelector('[data-theme-toggle]');
+    const r = document.documentElement;
+    let d = 'dark'; // default dark for DevOps aesthetic
+    r.setAttribute('data-theme', d);
+    if (t) {
+      t.addEventListener('click', () => {
+        d = d === 'dark' ? 'light' : 'dark';
+        r.setAttribute('data-theme', d);
+        t.setAttribute('aria-label', 'Switch to ' + (d === 'dark' ? 'light' : 'dark') + ' mode');
+        t.innerHTML = d === 'dark'
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
